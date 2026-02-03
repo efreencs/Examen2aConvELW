@@ -5,6 +5,7 @@ const cors = require('cors');
 const userRoutes = require('./src/routes/UserRoutes');
 const bookRoutes = require('./src/routes/BookRoutes');
 const loanRoutes = require('./src/routes/LoanRoutes');
+const bugRoutes = require('./src/routes/BugRoutes');
 require('dotenv').config();
 
 // Crear app
@@ -30,6 +31,7 @@ app.get('/', (req, res) => {
 app.use('/api/users', userRoutes);
 app.use('/api/books', bookRoutes);
 app.use('/api/loans', loanRoutes);
+app.use('/api/bugs', bugRoutes)
 
 
 

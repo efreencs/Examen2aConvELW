@@ -1,0 +1,124 @@
+<div class="bug-stats-container">
+  <div class="header">
+    <h1>Estadístiques de Bugs</h1>
+    <button class="btn btn-secondary" (click)="goBack()">Tornar</button>
+  </div>
+
+  <div *ngIf="loading" class="loading">
+    <p>Carregant estadístiques...</p>
+  </div>
+
+  <div *ngIf="errorMessage && !loading" class="alert alert-error">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="stats && !loading">
+    <!-- Summary Cards -->
+    <div class="stats-grid">
+      <div class="stat-card total">
+        <div class="stat-info">
+          <div class="stat-label">Total Bugs</div>
+          <div class="stat-value">{{ stats.totalBugs }}</div>
+        </div>
+      </div>
+
+      <div class="stat-card open">
+        <div class="stat-info">
+          <div class="stat-label">Open</div>
+          <div class="stat-value">{{ getStatusCount('Open') }}</div>
+        </div>
+      </div>
+
+      <div class="stat-card progress">
+        <div class="stat-info">
+          <div class="stat-label">In Progress</div>
+          <div class="stat-value">{{ getStatusCount('Work in progress') }}</div>
+        </div>
+      </div>
+
+      <div class="stat-card solved">
+        <div class="stat-info">
+          <div class="stat-label">Solved</div>
+          <div class="stat-value">{{ getStatusCount('Solved') }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Average Severity -->
+    <div class="avg-severity-card">
+      <h2>Severity Mitjana</h2>
+      <div class="severity-display">
+        <div class="severity-number">{{ stats.avgSeverity }}</div>
+        <div class="severity-bar">
+          <div class="severity-fill" [style.width.%]="stats.avgSeverity * 10"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="charts-section">
+      <div class="chart-card">
+        <h2>Distribució per Status</h2>
+        <div class="status-chart">
+          <div *ngFor="let statusItem of stats.bugsByStatus" class="chart-bar">
+            <div class="bar-label">{{ statusItem._id }}</div>
+            <div class="bar-container">
+              <div 
+                class="bar-fill" 
+                [ngClass]="getStatusClass(statusItem._id)"
+                [style.width.%]="(statusItem.count / stats.totalBugs) * 100"
+              >
+                <span class="bar-value">{{ statusItem.count }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <h2>Distribució per Severity</h2>
+        <div class="severity-chart">
+          <div *ngFor="let severityItem of stats.bugsBySeverity" class="chart-bar">
+            <div class="bar-label">Severity {{ severityItem._id }}</div>
+            <div class="bar-container">
+              <div 
+                class="bar-fill" 
+                [ngClass]="getSeverityClass(severityItem._id)"
+                [style.width.%]="(severityItem.count / stats.totalBugs) * 100"
+              >
+                <span class="bar-value">{{ severityItem.count }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recently Solved Bugs -->
+    <div class="recent-solved-section">
+      <h2>Últims Bugs Tancats</h2>
+      <div *ngIf="stats.recentlySolved && stats.recentlySolved.length > 0" class="bugs-list">
+        <div 
+          *ngFor="let bug of stats.recentlySolved" 
+          class="bug-item"
+          (click)="viewBugDetail(bug._id)"
+        >
+          <div class="bug-header">
+            <span class="bug-description">{{ bug.bug_description }}</span>
+            <span class="bug-severity" [ngClass]="getSeverityClass(bug.severity)">
+              Severity: {{ bug.severity }}
+            </span>
+          </div>
+          <div class="bug-footer">
+            <span class="bug-date">Tancat: {{ bug.updatedAt | date:'dd/MM/yyyy HH:mm' }}</span>
+            <span class="view-link">Veure detall</span>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="!stats.recentlySolved || stats.recentlySolved.length === 0" class="no-bugs">
+        <p>No hi ha bugs tancats encara</p>
+      </div>
+    </div>
+  </div>
+</div>

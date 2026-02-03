@@ -11,11 +11,16 @@ import { HomeComponent } from '@components/home/home.component';
 import { BooksComponent } from '@components/books/books.component';
 import { ProfileComponent } from '@components/profile/profile.component';
 import { MyLoansComponent } from '@components/my-loans/my-loans.component';
+import { BugsComponent } from '@components/bugs/bugs.component';
+import { CreateBugComponent } from '@components/create-bug/create-bug.component';
+import { BugDetailComponent } from '@components/bug-detail/bug-detail.component';
+import { BugStatsComponent } from '@components/bug-stats/bug-stats.component';
 
 import { AuthService } from '@services/AuthService';
 import { BookService } from '@services/BookService';
 import { LoanService } from '@services/LoanService';
 import { UserService } from '@services/UserService';
+import { BugService } from '@services/BugService';
 import { AuthInterceptor } from './interceptors/auth.interceptor';
 import { AdminBooksComponent } from './components/admin/admin-books/admin-books.component';
 import { AdminUsersComponent } from './components/admin/admin-users/admin-users.component';
@@ -30,6 +35,10 @@ import { AdminLoansComponent } from './components/admin/admin-loans/admin-loans.
     BooksComponent,
     ProfileComponent,
     MyLoansComponent,
+    BugsComponent,
+    CreateBugComponent,
+    BugDetailComponent,
+    BugStatsComponent,
     AdminBooksComponent,
     AdminUsersComponent,
     AdminLoansComponent
@@ -45,6 +54,7 @@ import { AdminLoansComponent } from './components/admin/admin-loans/admin-loans.
     BookService,
     LoanService,
     UserService,
+    BugService,
     {
       provide: HTTP_INTERCEPTORS,
       useClass: AuthInterceptor,

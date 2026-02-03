@@ -1,0 +1,108 @@
+<div class="create-bug-container">
+  <div class="header">
+    <h1>Crear Nou Bug</h1>
+    <button class="btn-back" (click)="cancel()">Tornar</button>
+  </div>
+
+  <div class="form-container">
+    <div *ngIf="errorMessage" class="alert alert-error">
+      {{ errorMessage }}
+    </div>
+
+    <div *ngIf="successMessage" class="alert alert-success">
+      {{ successMessage }}
+    </div>
+
+    <form>
+      <div class="form-group">
+        <label for="description">Descripció del Bug *</label>
+        <input 
+          id="description"
+          type="text" 
+          [(ngModel)]="bugForm.bug_description"
+          name="bug_description"
+          placeholder="Descripció breu del problema..."
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="steps">Passos per Reproduir *</label>
+        <textarea 
+          id="steps"
+          [(ngModel)]="bugForm.reproduction_steps"
+          name="reproduction_steps"
+          rows="5"
+          placeholder="1. Primer pas&#10;2. Segon pas&#10;3. ..."
+          required
+        ></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="severity">Severity (1-10) *</label>
+          <select 
+            id="severity"
+            [(ngModel)]="bugForm.severity"
+            name="severity"
+          >
+            <option [value]="1">1 - Molt Baix</option>
+            <option [value]="2">2</option>
+            <option [value]="3">3</option>
+            <option [value]="4">4</option>
+            <option [value]="5">5 - Mitjà</option>
+            <option [value]="6">6</option>
+            <option [value]="7">7</option>
+            <option [value]="8">8</option>
+            <option [value]="9">9</option>
+            <option [value]="10">10 - Crític</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="status">Status</label>
+          <select 
+            id="status"
+            [(ngModel)]="bugForm.status"
+            name="status"
+          >
+            <option value="Open">Open</option>
+            <option value="Work in progress">Work in progress</option>
+            <option value="Solved">Solved</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="comments">Comentaris Adicionals</label>
+        <textarea 
+          id="comments"
+          [(ngModel)]="bugForm.additional_comments"
+          name="additional_comments"
+          rows="3"
+          placeholder="Un comentari per línia..."
+        ></textarea>
+        <small>Escriu cada comentari en una línia nova</small>
+      </div>
+
+      <div class="form-actions">
+        <button 
+          type="button" 
+          class="btn btn-secondary" 
+          (click)="cancel()"
+          [disabled]="isSaving"
+        >
+          Cancel·lar
+        </button>
+        <button 
+          type="button" 
+          class="btn btn-primary" 
+          (click)="createBug()"
+          [disabled]="isSaving"
+        >
+          {{ isSaving ? 'Guardant...' : 'Crear Bug' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

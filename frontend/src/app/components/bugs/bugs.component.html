@@ -1,0 +1,90 @@
+<div class="bugs-container">
+  <div class="header">
+    <h1>Llista de bugs</h1>
+    <div class="header-actions">
+      <button class="btn-stats" routerLink="/bugs/stats">Estadístiques</button>
+      <button class="btn-create" routerLink="/bugs/create">Crear Bug</button>
+      <button class="btn-back" (click)="goHome()">Tornar al Home</button>
+    </div>
+  </div>
+
+  <div class="filters-container">
+  <div class="filter-group">
+    <label for="statusFilter">Status:</label>
+    <select id="statusFilter" [(ngModel)]="selectedStatus">
+      <option value="">Tots</option>
+      <option value="Open">Open</option>
+      <option value="Work in progress">Work in progress</option>
+      <option value="Solved">Solved</option>
+    </select>
+  </div>
+
+  <div class="filter-group">
+    <label for="severityFilter">Severity:</label>
+    <select id="severityFilter" [(ngModel)]="selectedSeverity">
+      <option [value]="undefined">Tots</option>
+      <option [value]="1">1</option>
+      <option [value]="2">2</option>
+      <option [value]="3">3</option>
+      <option [value]="4">4</option>
+      <option [value]="5">5</option>
+      <option [value]="6">6</option>
+      <option [value]="7">7</option>
+      <option [value]="8">8</option>
+      <option [value]="9">9</option>
+      <option [value]="10">10</option>
+    </select>
+  </div>
+
+  <button class="btn btn-primary" (click)="applyFilters()">Buscar</button>
+  <button class="btn btn-secondary" (click)="clearFilters()">Netejar</button>
+</div>
+
+  <div *ngIf="loading" class="loading">
+    Carregant llibres...
+  </div>
+
+  <div *ngIf="!loading && bugs.length === 0" class="empty-state">
+    <p>No s'han trobat bugs</p>
+  </div>
+
+  <div *ngIf="!loading && bugs.length > 0" class="bugs-section">
+    <div class="bugs-grid">
+      <div *ngFor="let bug of bugs" class="bug-card" [routerLink]="['/bugs', bug._id]">
+        <div class="bug-cover">
+          <div class="cover-placeholder">
+            BUG
+          </div>
+        </div>
+
+        <div class="bug-info">
+          <h3 class="bug-title">{{ bug.bug_description }}</h3>
+          <p class="bug-steps">{{ bug.reproduction_steps }}</p>
+
+          <div class="bug-details">
+            <div class="detail">
+              <span class="label">Severity:</span>
+              <span class="value severity-badge" [class.critical]="bug.severity >= 8" [class.medium]="bug.severity >= 5 && bug.severity < 8" [class.low]="bug.severity < 5">{{ bug.severity }}/10</span>
+            </div>
+            <div class="detail">
+              <span class="label">Status:</span>
+              <span class="value status-badge" [class.open]="bug.status === 'Open'" [class.progress]="bug.status === 'Work in progress'" [class.solved]="bug.status === 'Solved'">{{ bug.status }}</span>
+            </div>
+          </div>
+
+          <div class="bug-footer">
+            <small>Creat: {{ bug.createdAt | date:'dd/MM/yyyy' }}</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="successMessage" class="toast success-toast">
+    <span>{{ successMessage }}</span>
+  </div>
+
+  <div *ngIf="errorMessage" class="toast error-toast">
+    <span>{{ errorMessage }}</span>
+  </div>
+</div>

@@ -1,0 +1,117 @@
+<div class="bug-detail-container">
+  <div *ngIf="loading" class="loading">
+    <p>Carregant bug...</p>
+  </div>
+
+  <div *ngIf="errorMessage && !loading" class="alert alert-error">
+    ❌ {{ errorMessage }}
+  </div>
+
+  <div *ngIf="bug && !loading">
+    <!-- Header -->
+    <div class="header">
+      <h1>Detall del Bug</h1>
+      <div class="header-actions">
+        <button class="btn btn-danger" (click)="deleteBug()">Eliminar</button>
+        <button class="btn btn-secondary" (click)="goBack()">Tornar</button>
+      </div>
+    </div>
+
+    <!-- Success message -->
+    <div *ngIf="successMessage" class="alert alert-success">
+      ✅ {{ successMessage }}
+    </div>
+
+    <!-- Main info -->
+    <div class="bug-info-card">
+      <div class="info-row">
+        <div class="info-label">ID:</div>
+        <div class="info-value">{{ bug._id }}</div>
+      </div>
+
+      <div class="info-row">
+        <div class="info-label">Descripció:</div>
+        <div class="info-value description">{{ bug.bug_description }}</div>
+      </div>
+
+      <div class="info-row">
+        <div class="info-label">Passos de Reproducció:</div>
+        <div class="info-value reproduction">{{ bug.reproduction_steps }}</div>
+      </div>
+
+      <div class="info-row">
+        <div class="info-label">Severity:</div>
+        <div class="info-value">
+          <span class="severity-badge" [ngClass]="getSeverityClass(bug.severity)">
+            {{ bug.severity }}/10
+          </span>
+        </div>
+      </div>
+
+      <div class="info-row">
+        <div class="info-label">Status:</div>
+        <div class="info-value">
+          <div *ngIf="!editingStatus">
+            <span class="status-badge" [ngClass]="getStatusClass(bug.status)">
+              {{ bug.status }}
+            </span>
+            <button class="btn-edit-inline" (click)="enableStatusEdit()">Editar</button>
+          </div>
+          <div *ngIf="editingStatus" class="status-edit">
+            <select [(ngModel)]="newStatus" class="status-select">
+              <option value="Open">Open</option>
+              <option value="Work in progress">Work in progress</option>
+              <option value="Solved">Solved</option>
+            </select>
+            <button class="btn btn-primary btn-sm" (click)="saveStatus()">Guardar</button>
+            <button class="btn btn-secondary btn-sm" (click)="cancelStatusEdit()">Cancel·lar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-row">
+        <div class="info-label">Data Creació:</div>
+        <div class="info-value">{{ bug.createdAt | date:'dd/MM/yyyy HH:mm' }}</div>
+      </div>
+
+      <div class="info-row">
+        <div class="info-label">Última Actualització:</div>
+        <div class="info-value">{{ bug.updatedAt | date:'dd/MM/yyyy HH:mm' }}</div>
+      </div>
+    </div>
+
+    <!-- Comments section -->
+    <div class="comments-section">
+      <h2>Comentaris Addicionals</h2>
+      
+      <div *ngIf="bug.additionalComments && bug.additionalComments.length > 0" class="comments-list">
+        <div *ngFor="let comment of bug.additionalComments; let i = index" class="comment-item">
+          <span class="comment-number">#{{ i + 1 }}</span>
+          <span class="comment-text">{{ comment }}</span>
+        </div>
+      </div>
+
+      <div *ngIf="!bug.additionalComments || bug.additionalComments.length === 0" class="no-comments">
+        <p>No hi ha comentaris addicionals</p>
+      </div>
+
+      <!-- Add comment form -->
+      <div class="add-comment-form">
+        <h3>Afegir Comentari</h3>
+        <textarea 
+          [(ngModel)]="newComment"
+          placeholder="Escriu un comentari..."
+          rows="3"
+          [disabled]="addingComment"
+        ></textarea>
+        <button 
+          class="btn btn-primary" 
+          (click)="submitComment()"
+          [disabled]="addingComment || !newComment.trim()"
+        >
+          {{ addingComment ? 'Afegint...' : 'Afegir Comentari' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { UserService } from '@services/UserService';
 import { LoanService } from '@services/LoanService';
 import { BookService } from '@services/BookService';
+import { AuthService } from '@services/AuthService';
 
 @Component({
   selector: 'app-home',
@@ -19,6 +20,7 @@ export class HomeComponent implements OnInit {
     private userService: UserService,
     private loanService: LoanService,
     private bookService: BookService,
+    private authService: AuthService,
     private router: Router
   ) {}
 
@@ -75,7 +77,7 @@ export class HomeComponent implements OnInit {
   }
 
   logout(): void {
-    localStorage.removeItem('token');
+    this.authService.logout();
     this.router.navigate(['/login']);
   }
 }
